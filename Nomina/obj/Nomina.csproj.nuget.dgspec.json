@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\hp\\Source\\Repos\\SistemaNominaIster\\Nomina\\Nomina.csproj": {}
+    "C:\\Users\\LION PC\\Source\\Repos\\SistemaNominaIster\\Nomina\\Nomina.csproj": {}
   },
   "projects": {
-    "C:\\Users\\hp\\Source\\Repos\\SistemaNominaIster\\Nomina\\Nomina.csproj": {
+    "C:\\Users\\LION PC\\Source\\Repos\\SistemaNominaIster\\Nomina\\Nomina.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\hp\\Source\\Repos\\SistemaNominaIster\\Nomina\\Nomina.csproj",
+        "projectUniqueName": "C:\\Users\\LION PC\\Source\\Repos\\SistemaNominaIster\\Nomina\\Nomina.csproj",
         "projectName": "Nomina",
-        "projectPath": "C:\\Users\\hp\\Source\\Repos\\SistemaNominaIster\\Nomina\\Nomina.csproj",
-        "packagesPath": "C:\\Users\\hp\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\hp\\Source\\Repos\\SistemaNominaIster\\Nomina\\obj\\",
+        "projectPath": "C:\\Users\\LION PC\\Source\\Repos\\SistemaNominaIster\\Nomina\\Nomina.csproj",
+        "packagesPath": "C:\\Users\\LION PC\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LION PC\\Source\\Repos\\SistemaNominaIster\\Nomina\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\hp\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\LION PC\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -88,7 +88,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.309/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

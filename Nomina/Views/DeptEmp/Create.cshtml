@@ -1,30 +1,57 @@
 @model Nomina.Models.DeptEmp
+
 @{
     ViewData["Title"] = "Nueva Asignación a Departamento";
 }
 
-<h2>@ViewData["Title"]</h2>
-<form asp-action="Create" method="post">
-    <div class="form-group">
-        <label asp-for="EmpNo"></label>
-        <input asp-for="EmpNo" class="form-control" />
-        <span asp-validation-for="EmpNo" class="text-danger"></span>
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label asp-for="EmpNo" class="form-label">Número de Empleado</label>
+                <input asp-for="EmpNo" class="form-control" placeholder="Ingrese el número del empleado" />
+                <span asp-validation-for="EmpNo" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeptNo" class="form-label">Número de Departamento</label>
+                <input asp-for="DeptNo" class="form-control" placeholder="Ingrese el número del departamento" />
+                <span asp-validation-for="DeptNo" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FromDate" class="form-label">Fecha de Inicio</label>
+                <input asp-for="FromDate" class="form-control" type="date" />
+                <span asp-validation-for="FromDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ToDate" class="form-label">Fecha de Finalización</label>
+                <input asp-for="ToDate" class="form-control" type="date" />
+                <span asp-validation-for="ToDate" class="text-danger"></span>
+            </div>
+
+            <div class="mt-3">
+                <button type="submit" class="btn btn-success">
+                    Guardar
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </div>
+
+        </form>
+
     </div>
-    <div class="form-group">
-        <label asp-for="DeptNo"></label>
-        <input asp-for="DeptNo" class="form-control" />
-        <span asp-validation-for="DeptNo" class="text-danger"></span>
-    </div>
-    <div class="form-group">
-        <label asp-for="FromDate"></label>
-        <input asp-for="FromDate" class="form-control" type="date" />
-        <span asp-validation-for="FromDate" class="text-danger"></span>
-    </div>
-    <div class="form-group">
-        <label asp-for="ToDate"></label>
-        <input asp-for="ToDate" class="form-control" type="date" />
-        <span asp-validation-for="ToDate" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-success">Guardar</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
-</form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
