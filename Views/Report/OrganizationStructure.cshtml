@@ -1,0 +1,37 @@
+@model IEnumerable<Nomina.Models.Department>
+    @{
+        ViewData["Title"] = "Estructura organizacional";
+    }
+
+    <h2>@ViewData["Title"]</h2>
+    @foreach (var dept in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header">
+                <strong>Departamento:</strong> @dept.DeptName (@dept.DeptNo)
+            </div>
+            <div class="card-body">
+                <p>
+                    <strong>Gerente:</strong>
+                    @{
+                        var manager = dept.DeptManagers?.FirstOrDefault(dm => dm.ToDate == null || dm.ToDate >= DateTime.Today);
+                        if (manager != null)
+                        {
+                            @manager.EmpNo
+                        }
+                        else
+                        {
+                            <span class="text-muted">Sin gerente asignado</span>
+                        }
+                    }
+                </p>
+                <p><strong>Empleados:</strong></p>
+                <ul>
+                    @foreach (var emp in dept.DeptEmps?.Where(de => de.ToDate == null || de.ToDate >= DateTime.Today).Select(de => de.Employee) ?? Enumerable.Empty<Nomina.Models.Employee>())
+                    {
+                        <li>@emp.EmpNo - @emp.FirstName @emp.LastName</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }

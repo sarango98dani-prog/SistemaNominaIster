@@ -1,0 +1,22 @@
+@model Nomina.Models.DeptManager
+@{
+    ViewData["Title"] = "Editar Gerente de Departamento";
+}
+
+<h2>@ViewData["Title"]</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="DeptNo" />
+    <input type="hidden" asp-for="EmpNo" />
+    <div class="form-group">
+        <label asp-for="FromDate"></label>
+        <input asp-for="FromDate" class="form-control" type="date" />
+        <span asp-validation-for="FromDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ToDate"></label>
+        <input asp-for="ToDate" class="form-control" type="date" />
+        <span asp-validation-for="ToDate" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

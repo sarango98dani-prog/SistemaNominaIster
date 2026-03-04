@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Menú Principal";
+}
+
+<h2>Menú Principal</h2>
+<ul class="list-group">
+    <li class="list-group-item">
+        <a asp-controller="Employee" asp-action="Index">Empleados</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Department" asp-action="Index">Departamentos</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="DeptEmp" asp-action="Index">Asignación a Departamentos</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="DeptManager" asp-action="Index">Gerentes de Departamento</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Title" asp-action="Index">Títulos/Cargos</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Salary" asp-action="Index">Salarios</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="LogAuditoriaSalarios" asp-action="Index">Auditoría de Salarios</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="User" asp-action="Index">Usuarios</a>
+    </li>
+    <li class="list-group-item list-group-item-info">
+        <strong>Reportes</strong>
+        <ul class="list-group mt-2">
+            <li class="list-group-item">
+                <a asp-controller="Report" asp-action="PayrollByDepartment">Nómina vigente por departamento</a>
+            </li>
+            <li class="list-group-item">
+                <a asp-controller="Report" asp-action="SalaryChanges">Cambios salariales en rango de fechas</a>
+            </li>
+            <li class="list-group-item">
+                <a asp-controller="Report" asp-action="OrganizationStructure">Estructura organizacional</a>
+            </li>
+        </ul>
+    </li>
+</ul>

@@ -1,0 +1,47 @@
+@model IEnumerable<Nomina.Models.Salary>
+@{
+    ViewData["Title"] = "Nómina vigente por departamento";
+    var departments = ViewBag.Departments as List<Nomina.Models.Department>;
+    int? selectedDeptNo = ViewBag.SelectedDeptNo as int?;
+    DateTime selectedDate = (DateTime)ViewBag.SelectedDate;
+}
+
+<h2>@ViewData["Title"]</h2>
+<form method="get" class="form-inline mb-3">
+    <label for="deptNo">Departamento:</label>
+    <select name="deptNo" id="deptNo" class="form-control mx-2">
+        <option value="">Todos</option>
+        @foreach (var dept in departments)
+        {
+            var selected = selectedDeptNo == dept.DeptNo ? "selected" : "";
+            <option value="@dept.DeptNo" selected="@selected">@dept.DeptName</option>
+        }
+    </select>
+    <label for="date">Fecha:</label>
+    <input type="date" name="date" id="date" class="form-control mx-2" value="@selectedDate.ToString("yyyy-MM-dd")" />
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+</form>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Empleado</th>
+            <th>Departamento</th>
+            <th>Salario</th>
+            <th>Desde</th>
+            <th>Hasta</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        var deptEmp = item.Employee?.DeptEmps?.FirstOrDefault(de => (!selectedDeptNo.HasValue || de.DeptNo == selectedDeptNo) && de.FromDate <= selectedDate && (de.ToDate == null || de.ToDate >= selectedDate));
+        <tr>
+            <td>@item.EmpNo</td>
+            <td>@(deptEmp?.DeptNo != null ? deptEmp.DeptNo.ToString() : "-")</td>
+            <td>@item.SalaryAmount.ToString("C")</td>
+            <td>@item.FromDate.ToString("d")</td>
+            <td>@(item.ToDate?.ToString("d") ?? "Actual")</td>
+        </tr>
+    }
+    </tbody>
+</table>

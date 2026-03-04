@@ -1,0 +1,18 @@
+@page
+@model Nomina.Pages.Employee.CreateModel
+@{
+    ViewData["Title"] = "Crear Empleado";
+}
+<h1>Crear Empleado</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input asp-for="Employee.Ci" placeholder="CI" />
+    <input asp-for="Employee.FirstName" placeholder="Nombre" />
+    <input asp-for="Employee.LastName" placeholder="Apellido" />
+    <input asp-for="Employee.BirthDate" type="date" />
+    <input asp-for="Employee.Gender" />
+    <input asp-for="Employee.HireDate" type="date" />
+    <input asp-for="Employee.Correo" placeholder="Correo" />
+    <button type="submit">Guardar</button>
+</form>
+<a asp-page="Index">Volver</a>

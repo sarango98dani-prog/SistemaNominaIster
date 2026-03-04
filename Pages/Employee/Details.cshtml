@@ -1,0 +1,17 @@
+@page "{id:int}"
+@model Nomina.Pages.Employee.DetailsModel
+@{
+    ViewData["Title"] = "Detalles Empleado";
+}
+<h1>Detalles Empleado</h1>
+<ul>
+    <li>EmpNo: @Model.Employee.EmpNo</li>
+    <li>CI: @Model.Employee.Ci</li>
+    <li>Nombre: @Model.Employee.FirstName</li>
+    <li>Apellido: @Model.Employee.LastName</li>
+    <li>Correo: @Model.Employee.Correo</li>
+    <li>Fecha Nacimiento: @Model.Employee.BirthDate.ToShortDateString()</li>
+    <li>Género: @Model.Employee.Gender</li>
+    <li>Fecha Contratación: @Model.Employee.HireDate.ToShortDateString()</li>
+</ul>
+<a asp-page="Index">Volver</a>

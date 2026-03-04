@@ -1,0 +1,30 @@
+@model IEnumerable<Nomina.Models.Department>
+    @{
+        ViewData["Title"] = "Departamentos";
+    }
+
+    <h2>@ViewData["Title"]</h2>
+    <a asp-action="Create" class="btn btn-primary mb-3">Nuevo Departamento</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nombre</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dept in Model)
+            {
+                <tr>
+                    <td>@dept.DeptNo</td>
+                    <td>@dept.DeptName</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@dept.DeptNo">Ver</a> |
+                        <a asp-action="Edit" asp-route-id="@dept.DeptNo">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@dept.DeptNo">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
