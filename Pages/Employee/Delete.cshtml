@@ -1,0 +1,13 @@
+@page "{id:int}"
+@model Nomina.Pages.Employee.DeleteModel
+@{
+    ViewData["Title"] = "Eliminar Empleado";
+}
+<h1>Eliminar Empleado</h1>
+<div>
+    <h4>¿Seguro que deseas eliminar a @Model.Employee.FirstName @Model.Employee.LastName?</h4>
+    <form method="post">
+        <button type="submit">Eliminar</button>
+        <a asp-page="Index">Cancelar</a>
+    </form>
+</div>

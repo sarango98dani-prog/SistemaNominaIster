@@ -1,0 +1,16 @@
+@model Nomina.Models.User
+@{
+    ViewData["Title"] = "Detalle de Usuario";
+}
+
+<h2>@ViewData["Title"]</h2>
+<dl class="row">
+    <dt class="col-sm-2">Empleado</dt>
+    <dd class="col-sm-10">@Model.EmpNo</dd>
+    <dt class="col-sm-2">Usuario</dt>
+    <dd class="col-sm-10">@Model.Usuario</dd>
+    <dt class="col-sm-2">Rol</dt>
+    <dd class="col-sm-10">@Model.Rol</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.EmpNo" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

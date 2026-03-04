@@ -1,0 +1,18 @@
+@model Nomina.Models.Department
+@{
+    ViewData["Title"] = "Eliminar Departamento";
+}
+
+<h2>@ViewData["Title"]</h2>
+<h3>¿Está seguro que desea eliminar este departamento?</h3>
+<dl class="row">
+    <dt class="col-sm-2">N°</dt>
+    <dd class="col-sm-10">@Model.DeptNo</dd>
+    <dt class="col-sm-2">Nombre</dt>
+    <dd class="col-sm-10">@Model.DeptName</dd>
+</dl>
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="DeptNo" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

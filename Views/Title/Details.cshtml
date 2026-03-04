@@ -1,0 +1,18 @@
+@model Nomina.Models.Title
+@{
+    ViewData["Title"] = "Detalle de Título/Cargo";
+}
+
+<h2>@ViewData["Title"]</h2>
+<dl class="row">
+    <dt class="col-sm-2">Empleado</dt>
+    <dd class="col-sm-10">@Model.EmpNo</dd>
+    <dt class="col-sm-2">Título/Cargo</dt>
+    <dd class="col-sm-10">@Model.TitleName</dd>
+    <dt class="col-sm-2">Desde</dt>
+    <dd class="col-sm-10">@Model.FromDate.ToString("d")</dd>
+    <dt class="col-sm-2">Hasta</dt>
+    <dd class="col-sm-10">@(Model.ToDate?.ToString("d") ?? "Actual")</dd>
+</dl>
+<a asp-action="Edit" asp-route-empNo="@Model.EmpNo" asp-route-titleName="@Model.TitleName" asp-route-fromDate="@Model.FromDate.ToString("yyyy-MM-dd")" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

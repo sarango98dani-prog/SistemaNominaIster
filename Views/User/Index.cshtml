@@ -1,0 +1,32 @@
+@model IEnumerable<Nomina.Models.User>
+    @{
+        ViewData["Title"] = "Usuarios";
+    }
+
+    <h2>@ViewData["Title"]</h2>
+    <a asp-action="Create" class="btn btn-primary mb-3">Nuevo Usuario</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Empleado</th>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.EmpNo</td>
+                    <td>@user.Usuario</td>
+                    <td>@user.Rol</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@user.EmpNo">Ver</a> |
+                        <a asp-action="Edit" asp-route-id="@user.EmpNo">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@user.EmpNo">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>

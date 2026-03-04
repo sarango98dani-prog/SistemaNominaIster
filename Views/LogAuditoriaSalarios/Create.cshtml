@@ -1,0 +1,34 @@
+@model Nomina.Models.LogAuditoriaSalarios
+@{
+    ViewData["Title"] = "Nuevo registro de auditoría";
+}
+<h2>@ViewData["Title"]</h2>
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Usuario"></label>
+        <input asp-for="Usuario" class="form-control" />
+        <span asp-validation-for="Usuario" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FechaActualizacion"></label>
+        <input asp-for="FechaActualizacion" class="form-control" type="datetime-local" />
+        <span asp-validation-for="FechaActualizacion" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DetalleCambio"></label>
+        <input asp-for="DetalleCambio" class="form-control" />
+        <span asp-validation-for="DetalleCambio" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Salario"></label>
+        <input asp-for="Salario" class="form-control" />
+        <span asp-validation-for="Salario" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="EmpNo"></label>
+        <input asp-for="EmpNo" class="form-control" />
+        <span asp-validation-for="EmpNo" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

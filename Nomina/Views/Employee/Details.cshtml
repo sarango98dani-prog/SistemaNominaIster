@@ -1,0 +1,27 @@
+@model Nomina.Models.Employee
+@{
+    ViewData["Title"] = "Detalles del Empleado";
+}
+<h1>Detalles del Empleado</h1>
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">N°</dt>
+        <dd class="col-sm-10">@Model.EmpNo</dd>
+        <dt class="col-sm-2">CI</dt>
+        <dd class="col-sm-10">@Model.Ci</dd>
+        <dt class="col-sm-2">Fecha de Nacimiento</dt>
+        <dd class="col-sm-10">@Model.BirthDate.ToShortDateString()</dd>
+        <dt class="col-sm-2">Nombre</dt>
+        <dd class="col-sm-10">@Model.FirstName</dd>
+        <dt class="col-sm-2">Apellido</dt>
+        <dd class="col-sm-10">@Model.LastName</dd>
+        <dt class="col-sm-2">Género</dt>
+        <dd class="col-sm-10">@Model.Gender</dd>
+        <dt class="col-sm-2">Fecha de Contratación</dt>
+        <dd class="col-sm-10">@Model.HireDate.ToShortDateString()</dd>
+        <dt class="col-sm-2">Correo</dt>
+        <dd class="col-sm-10">@Model.Correo</dd>
+    </dl>
+    <a asp-action="Edit" asp-route-id="@Model.EmpNo" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>

@@ -1,0 +1,35 @@
+@model IEnumerable<Nomina.Models.LogAuditoriaSalarios>
+    @{
+        ViewData["Title"] = "Auditoría de Salarios";
+    }
+    <h2>@ViewData["Title"]</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Usuario</th>
+                <th>Empleado</th>
+                <th>Detalle</th>
+                <th>Salario</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.FechaActualizacion.ToString("g")</td>
+                    <td>@item.Usuario</td>
+                    <td>@item.EmpNo</td>
+                    <td>@item.DetalleCambio</td>
+                    <td>@item.Salario.ToString("C")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id">Ver</a> |
+                        <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="Create" class="btn btn-primary">Nuevo registro</a>

@@ -1,0 +1,25 @@
+@model Nomina.Models.Employee
+@{
+    ViewData["Title"] = "Eliminar Empleado";
+}
+<h1>Eliminar Empleado</h1>
+<h3>¿Está seguro que desea eliminar este empleado?</h3>
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">N°</dt>
+        <dd class="col-sm-10">@Model.EmpNo</dd>
+        <dt class="col-sm-2">CI</dt>
+        <dd class="col-sm-10">@Model.Ci</dd>
+        <dt class="col-sm-2">Nombre</dt>
+        <dd class="col-sm-10">@Model.FirstName</dd>
+        <dt class="col-sm-2">Apellido</dt>
+        <dd class="col-sm-10">@Model.LastName</dd>
+        <dt class="col-sm-2">Correo</dt>
+        <dd class="col-sm-10">@Model.Correo</dd>
+    </dl>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="EmpNo" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

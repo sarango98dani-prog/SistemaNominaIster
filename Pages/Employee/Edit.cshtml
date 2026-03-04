@@ -1,0 +1,18 @@
+@page "{id:int}"
+@model Nomina.Pages.Employee.EditModel
+@{
+    ViewData["Title"] = "Editar Empleado";
+}
+<h1>Editar Empleado</h1>
+<form method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input asp-for="Employee.Ci" />
+    <input asp-for="Employee.FirstName" />
+    <input asp-for="Employee.LastName" />
+    <input asp-for="Employee.BirthDate" type="date" />
+    <input asp-for="Employee.Gender" />
+    <input asp-for="Employee.HireDate" type="date" />
+    <input asp-for="Employee.Correo" />
+    <button type="submit">Guardar</button>
+</form>
+<a asp-page="Index">Volver</a>

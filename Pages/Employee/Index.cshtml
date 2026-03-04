@@ -1,0 +1,36 @@
+@page
+@model Nomina.Pages.Employee.IndexModel
+@{
+    ViewData["Title"] = "Empleados";
+}
+<h1>Empleados</h1>
+<a asp-page="Create">Crear nuevo</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>EmpNo</th>
+            <th>Ci</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Correo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Employees)
+    {
+        <tr>
+            <td>@item.EmpNo</td>
+            <td>@item.Ci</td>
+            <td>@item.FirstName</td>
+            <td>@item.LastName</td>
+            <td>@item.Correo</td>
+            <td>
+                <a asp-page="Details" asp-route-id="@item.EmpNo">Detalles</a> |
+                <a asp-page="Edit" asp-route-id="@item.EmpNo">Editar</a> |
+                <a asp-page="Delete" asp-route-id="@item.EmpNo">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

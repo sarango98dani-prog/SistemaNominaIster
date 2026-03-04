@@ -1,0 +1,38 @@
+@model IEnumerable<Nomina.Models.LogAuditoriaSalarios>
+    @{
+        ViewData["Title"] = "Cambios salariales en rango de fechas";
+        DateTime from = (DateTime)ViewBag.From;
+        DateTime to = (DateTime)ViewBag.To;
+    }
+
+    <h2>@ViewData["Title"]</h2>
+    <form method="get" class="form-inline mb-3">
+        <label for="from">Desde:</label>
+        <input type="date" name="from" id="from" class="form-control mx-2" value="@from.ToString("yyyy-MM-dd")" />
+        <label for="to">Hasta:</label>
+        <input type="date" name="to" id="to" class="form-control mx-2" value="@to.ToString("yyyy-MM-dd")" />
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </form>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Usuario</th>
+                <th>Empleado</th>
+                <th>Detalle</th>
+                <th>Salario</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.FechaActualizacion.ToString("g")</td>
+                    <td>@item.Usuario</td>
+                    <td>@item.EmpNo</td>
+                    <td>@item.DetalleCambio</td>
+                    <td>@item.Salario.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
